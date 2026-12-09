@@ -278,3 +278,18 @@ test('Should generate the correct http error', (t, done) => {
     done()
   })
 })
+
+test('Should throw the 418 http error', async (t) => {
+  const fastify = Fastify()
+  fastify.register(Sensible)
+  await fastify.ready()
+
+  try {
+    fastify.assert(false, 418, 'short and stout')
+    t.assert.fail('should throw')
+  } catch (err) {
+    t.assert.ok(err instanceof fastify.httpErrors.HttpError)
+    t.assert.strictEqual(err.statusCode, 418)
+    t.assert.strictEqual(err.message, 'short and stout')
+  }
+})

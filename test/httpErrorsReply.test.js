@@ -130,3 +130,20 @@ function normalize (code, msg) {
   msg = msg[0].toLowerCase() + msg.slice(1)
   return msg
 }
+
+test('Should generate the 418 http error with reply.getHttpError', async (t) => {
+  const fastify = Fastify()
+  fastify.register(Sensible)
+
+  fastify.get('/', (_req, reply) => {
+    t.assert.strictEqual(reply.getHttpError(418, 'short and stout'), reply)
+  })
+
+  const res = await fastify.inject('/')
+  t.assert.strictEqual(res.statusCode, 418)
+  t.assert.deepStrictEqual(res.json(), {
+    statusCode: 418,
+    error: "I'm a Teapot",
+    message: 'short and stout'
+  })
+})
