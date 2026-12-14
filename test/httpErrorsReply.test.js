@@ -6,7 +6,7 @@ const Fastify = require('fastify')
 const Sensible = require('../index')
 
 test('Should generate the correct http error', (t, rootDone) => {
-  const codes = Object.keys(statusCodes).filter(code => Number(code) >= 400 && code !== '418')
+  const codes = Object.keys(statusCodes).filter(code => Number(code) >= 400)
   let completedTests = 0
 
   codes.forEach(code => {
@@ -51,7 +51,7 @@ test('Should generate the correct http error', (t, rootDone) => {
 })
 
 test('Should generate the correct http error using getter', (t, rootDone) => {
-  const codes = Object.keys(statusCodes).filter(code => Number(code) >= 400 && code !== '418')
+  const codes = Object.keys(statusCodes).filter(code => Number(code) >= 400)
   let completedTests = 0
 
   codes.forEach(code => {
@@ -87,7 +87,7 @@ test('Should generate the correct http error using getter', (t, rootDone) => {
 })
 
 test('Should generate the correct http error (with custom message)', (t, rootDone) => {
-  const codes = Object.keys(statusCodes).filter(code => Number(code) >= 400 && code !== '418')
+  const codes = Object.keys(statusCodes).filter(code => Number(code) >= 400)
   let completedTests = 0
 
   codes.forEach(code => {
@@ -124,6 +124,7 @@ test('Should generate the correct http error (with custom message)', (t, rootDon
 })
 
 function normalize (code, msg) {
+  if (code === '418') return 'imateapot'
   if (code === '414') return 'uriTooLong'
   if (code === '505') return 'httpVersionNotSupported'
   msg = msg.split(' ').join('').replace(/'/g, '')
