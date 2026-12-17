@@ -69,12 +69,14 @@
   },
   "dependencies": {
     "@lukeed/ms": "^2.0.2",
+    "content-type": "^3.1.1",
     "dequal": "^2.0.3",
     "fastify-plugin": "^7.0.0-rc.0",
     "forwarded": "^0.2.0",
     "http-errors": "^2.0.0",
-    "type-is": "^2.0.1",
-    "vary": "^1.1.2"
+    "mime-types": "^3.0.2",
+    "type-is": "^3.0.0",
+    "vary": "^2.0.0"
   },
   "publishConfig": {
     "access": "public"
