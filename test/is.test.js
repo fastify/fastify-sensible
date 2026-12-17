@@ -102,10 +102,8 @@ test('request.is API (no body)', async (t) => {
   const fastify = Fastify()
   fastify.register(Sensible)
 
-  let result
   fastify.get('/', (req, reply) => {
-    result = req.is('json')
-    reply.send('ok')
+    reply.send(req.is('json'))
   })
 
   const res = await fastify.inject({
@@ -114,17 +112,15 @@ test('request.is API (no body)', async (t) => {
   })
 
   t.assert.strictEqual(res.statusCode, 200)
-  t.assert.strictEqual(result, null)
+  t.assert.strictEqual(res.json(), null)
 })
 
 test('request.is API (missing content-type header)', async (t) => {
   const fastify = Fastify()
   fastify.register(Sensible)
 
-  let result
   fastify.get('/', (req, reply) => {
-    result = req.is('json')
-    reply.send('ok')
+    reply.send(req.is('json'))
   })
 
   const res = await fastify.inject({
@@ -134,17 +130,15 @@ test('request.is API (missing content-type header)', async (t) => {
   })
 
   t.assert.strictEqual(res.statusCode, 200)
-  t.assert.strictEqual(result, false)
+  t.assert.strictEqual(res.json(), false)
 })
 
 test('request.is API (invalid content-type header)', async (t) => {
   const fastify = Fastify()
   fastify.register(Sensible)
 
-  let result
   fastify.get('/', (req, reply) => {
-    result = req.is('json')
-    reply.send('ok')
+    reply.send(req.is('json'))
   })
 
   const res = await fastify.inject({
@@ -157,17 +151,15 @@ test('request.is API (invalid content-type header)', async (t) => {
   })
 
   t.assert.strictEqual(res.statusCode, 200)
-  t.assert.strictEqual(result, false)
+  t.assert.strictEqual(res.json(), false)
 })
 
 test('request.is API (wildcard content-type header application/*)', async (t) => {
   const fastify = Fastify()
   fastify.register(Sensible)
 
-  let result
   fastify.get('/', (req, reply) => {
-    result = req.is()
-    reply.send('ok')
+    reply.send(req.is())
   })
 
   const res = await fastify.inject({
@@ -180,17 +172,15 @@ test('request.is API (wildcard content-type header application/*)', async (t) =>
   })
 
   t.assert.strictEqual(res.statusCode, 200)
-  t.assert.strictEqual(result, false)
+  t.assert.strictEqual(res.json(), false)
 })
 
 test('request.is API (wildcard content-type header */*)', async (t) => {
   const fastify = Fastify()
   fastify.register(Sensible)
 
-  let result
   fastify.get('/', (req, reply) => {
-    result = req.is()
-    reply.send('ok')
+    reply.send(req.is())
   })
 
   const res = await fastify.inject({
@@ -203,7 +193,7 @@ test('request.is API (wildcard content-type header */*)', async (t) => {
   })
 
   t.assert.strictEqual(res.statusCode, 200)
-  t.assert.strictEqual(result, false)
+  t.assert.strictEqual(res.json(), false)
 })
 
 test('request.is API (empty array)', async (t) => {
@@ -228,10 +218,8 @@ test('request.is API (no match)', async (t) => {
   const fastify = Fastify()
   fastify.register(Sensible)
 
-  let result
   fastify.post('/', (req, reply) => {
-    result = req.is('html')
-    reply.send('ok')
+    reply.send(req.is('html'))
   })
 
   const res = await fastify.inject({
@@ -241,17 +229,15 @@ test('request.is API (no match)', async (t) => {
   })
 
   t.assert.strictEqual(res.statusCode, 200)
-  t.assert.strictEqual(result, false)
+  t.assert.strictEqual(res.json(), false)
 })
 
 test('request.is API (candidate with parameters returns false)', async (t) => {
   const fastify = Fastify()
   fastify.register(Sensible)
 
-  let result
   fastify.post('/', (req, reply) => {
-    result = req.is('application/json; charset=utf-8')
-    reply.send('ok')
+    reply.send(req.is('application/json; charset=utf-8'))
   })
 
   const res = await fastify.inject({
@@ -262,17 +248,15 @@ test('request.is API (candidate with parameters returns false)', async (t) => {
   })
 
   t.assert.strictEqual(res.statusCode, 200)
-  t.assert.strictEqual(result, false)
+  t.assert.strictEqual(res.json(), false)
 })
 
 test('request.is API (invalid candidate type)', async (t) => {
   const fastify = Fastify()
   fastify.register(Sensible)
 
-  let result
   fastify.post('/', (req, reply) => {
-    result = req.is('invalid')
-    reply.send('ok')
+    reply.send(req.is('invalid'))
   })
 
   const res = await fastify.inject({
@@ -282,17 +266,15 @@ test('request.is API (invalid candidate type)', async (t) => {
   })
 
   t.assert.strictEqual(res.statusCode, 200)
-  t.assert.strictEqual(result, false)
+  t.assert.strictEqual(res.json(), false)
 })
 
 test('request.is API (non-string candidate type)', async (t) => {
   const fastify = Fastify()
   fastify.register(Sensible)
 
-  let result
   fastify.post('/', (req, reply) => {
-    result = req.is(123)
-    reply.send('ok')
+    reply.send(req.is(123))
   })
 
   const res = await fastify.inject({
@@ -302,7 +284,7 @@ test('request.is API (non-string candidate type)', async (t) => {
   })
 
   t.assert.strictEqual(res.statusCode, 200)
-  t.assert.strictEqual(result, false)
+  t.assert.strictEqual(res.json(), false)
 })
 
 test('request.is API (invalid candidate followed by valid type)', async (t) => {
