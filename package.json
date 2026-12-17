@@ -70,7 +70,6 @@
   "dependencies": {
     "@lukeed/ms": "^2.0.2",
     "dequal": "^2.0.3",
-    "fast-content-type-parse": "^4.0.1",
     "fastify-plugin": "^7.0.0-rc.0",
     "forwarded": "^0.2.0",
     "http-errors": "^2.0.0",
