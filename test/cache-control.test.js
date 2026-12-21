@@ -266,6 +266,27 @@ test('reply.cacheControl API (string time)', (t, done) => {
   })
 })
 
+test('reply.cacheControl API (fractional time)', async (t) => {
+  const fastify = Fastify()
+  fastify.register(Sensible)
+
+  fastify.get('/max-age-ms', (_req, reply) => reply.cacheControl('max-age', '1500ms').send('ok'))
+  fastify.get('/max-age-number', (_req, reply) => reply.maxAge(1.9).send('ok'))
+  fastify.get('/static', (_req, reply) => reply.staticCache(0.5).send('ok'))
+  fastify.get('/stale', (_req, reply) => reply.stale('while-revalidate', '2500ms').send('ok'))
+
+  const cases = [
+    ['/max-age-ms', 'max-age=1'],
+    ['/max-age-number', 'max-age=1'],
+    ['/static', 'public, max-age=0, immutable'],
+    ['/stale', 'stale-while-revalidate=2']
+  ]
+  for (const [url, expected] of cases) {
+    const res = await fastify.inject({ method: 'GET', url })
+    t.assert.strictEqual(res.headers['cache-control'], expected)
+  }
+})
+
 test('reply.cacheControl API (invalid time)', async (t) => {
   const fastify = Fastify()
   fastify.register(Sensible)
