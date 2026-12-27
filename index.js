@@ -3,10 +3,10 @@
 const fp = require('fastify-plugin')
 // External utilities
 const forwarded = require('forwarded')
-const typeis = require('type-is')
 // Internals Utilities
 const httpErrors = require('./lib/httpErrors')
 const assert = require('./lib/assert')
+const is = require('./lib/is')
 const vary = require('./lib/vary')
 const cache = require('./lib/cache-control')
 
@@ -20,12 +20,7 @@ function fastifySensible (fastify, opts, next) {
     return forwarded(this.raw)
   })
 
-  fastify.decorateRequest('is', function requestIs (...types) {
-    const typeList = types.length === 1 && Array.isArray(types[0])
-      ? types[0]
-      : types
-    return typeis(this.raw, typeList)
-  })
+  fastify.decorateRequest('is', is)
 
   fastify.decorateReply('vary', vary)
   fastify.decorateReply('cacheControl', cache.cacheControl)
